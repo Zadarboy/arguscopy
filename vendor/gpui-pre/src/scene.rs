@@ -16,9 +16,11 @@ use std::{
 
 // Argus patches, in files of their own.
 mod argus_hover;
+mod argus_page_paint;
 mod argus_primitives;
 mod argus_transform;
 pub(crate) use argus_hover::{HoverQuad, HoverQuadLink};
+pub(crate) use argus_page_paint::PagePaintBounds;
 pub use argus_primitives::{OverlayFade, RetainedBar, ScrollRegion};
 pub use argus_transform::{LiveTransform, LiveTransformValue, VisualTransform};
 
@@ -66,6 +68,8 @@ struct Layer {
 pub struct Scene {
     /// Unique identity for a complete paint, preserved by bounds-only animation.
     pub paint_revision: u64,
+    /// Identity of the routed page body drawn in this scene.
+    pub page_epoch: Option<u64>,
     /// One-shot request to rebuild platform render caches from this scene.
     pub force_full_redraw: std::cell::Cell<bool>,
     /// Earliest draw order that can change without a complete paint.
@@ -83,6 +87,7 @@ pub struct Scene {
     pub(crate) bar_operations:
         collections::FxHashMap<usize, (RetainedBar, Option<VisualTransform>)>,
     pub(crate) paint_operations: Vec<PaintOperation>,
+    has_page_captures: bool,
     primitive_bounds: BoundsTree<ScaledPixels>,
     layer_stack: Vec<usize>,
     layers: VecDeque<Layer>,
@@ -102,6 +107,7 @@ pub struct Scene {
 impl Scene {
     pub fn clear(&mut self) {
         self.paint_revision = next_revision();
+        self.page_epoch = None;
         self.scroll_regions.clear();
         self.force_full_redraw.set(false);
         self.animated_order = None;
@@ -113,6 +119,7 @@ impl Scene {
         self.placed_operations.clear();
         self.bar_operations.clear();
         self.paint_operations.clear();
+        self.has_page_captures = false;
         self.primitive_bounds.clear();
         self.layer_stack.clear();
         self.layers.clear();
@@ -411,8 +418,20 @@ impl Scene {
                     transform,
                     anchor,
                     scale_factor,
+                    ..
                 } => self.push_live_transform(transform.clone(), *anchor, *scale_factor),
                 PaintOperation::PopTransform => self.pop_transform(),
+                PaintOperation::PageEpoch(epoch) => self.mark_page_epoch(*epoch),
+                PaintOperation::StartPagePaint(bounds) => self.start_page_paint(*bounds),
+                PaintOperation::EndPagePaint => self.end_page_paint(),
+                PaintOperation::PagePaintSprite(sprite, texture) => {
+                    if texture.tile() == Some(sprite.tile) {
+                        self.insert_page_capture(*sprite, texture.clone());
+                    } else {
+                        self.paint_operations
+                            .push(PaintOperation::PagePaintSprite(*sprite, texture.clone()));
+                    }
+                }
             }
         }
     }
@@ -612,8 +631,13 @@ pub(crate) enum PaintOperation {
         transform: LiveTransform,
         anchor: Point<ScaledPixels>,
         scale_factor: f32,
+        sampled: VisualTransform,
     },
     PopTransform,
+    PageEpoch(u64),
+    StartPagePaint(PagePaintBounds),
+    EndPagePaint,
+    PagePaintSprite(PolychromeSprite, Rc<dyn crate::PlatformPagePaintTexture>),
 }
 
 #[derive(Clone)]
