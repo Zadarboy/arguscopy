@@ -386,6 +386,9 @@ impl Desktop {
             .iter()
             .map(|block| block.value)
             .sum();
+        // What the search hid still takes room on the map, or the blocks left
+        // would be stretched to fill it and disagree with their own labels.
+        let hidden: f64 = attributed - blocks.iter().map(|block| block.value).sum::<f64>();
 
         let mut views: Vec<TileView> = blocks
             .iter()
@@ -406,6 +409,24 @@ impl Desktop {
                 rect: layout::Rect::default(),
             })
             .collect();
+
+        if hidden > 0.0 {
+            views.push(TileView {
+                key: "filtered".to_string(),
+                title: label("processes.treemap.filtered"),
+                value: match metric {
+                    Metric::Cpu => format!("{}%", theme::cpu(hidden)),
+                    Metric::Memory => theme::memory(hidden),
+                },
+                weight: hidden,
+                colour: palette.layer_strong,
+                icon: None,
+                members: 0,
+                row_key: String::new(),
+                instance_key: String::new(),
+                rect: layout::Rect::default(),
+            });
+        }
 
         match metric {
             Metric::Cpu => {

@@ -10,7 +10,8 @@
       "stacked": "מוערם"
     },
     "other": "אחר",
-    "card": "{name}   {value}   {count} תהליכים"
+    "card": "{name}   {value}   {count} תהליכים",
+    "filtered": "לא תואם"
   },
   "visibility": {
     "toggle": "הסתר תהליכי מערכת",

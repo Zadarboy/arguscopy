@@ -10,7 +10,8 @@
       "stacked": "Стопкой"
     },
     "other": "Прочее",
-    "card": "{name}   {value}   {count} процессов"
+    "card": "{name}   {value}   {count} процессов",
+    "filtered": "Не совпало"
   },
   "visibility": {
     "toggle": "Скрыть системные процессы",

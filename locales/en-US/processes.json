@@ -10,7 +10,8 @@
       "stacked": "Stacked"
     },
     "other": "Other",
-    "card": "{name}   {value}   {count} processes"
+    "card": "{name}   {value}   {count} processes",
+    "filtered": "Not matched"
   },
   "visibility": {
     "toggle": "Hide system processes",

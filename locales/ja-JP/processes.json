@@ -10,7 +10,8 @@
       "stacked": "上下"
     },
     "other": "その他",
-    "card": "{name}   {value}   {count} 個のプロセス"
+    "card": "{name}   {value}   {count} 個のプロセス",
+    "filtered": "一致しないもの"
   },
   "visibility": {
     "toggle": "システム プロセスを非表示",

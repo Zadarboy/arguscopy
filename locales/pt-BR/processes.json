@@ -10,7 +10,8 @@
       "stacked": "Empilhados"
     },
     "other": "Outros",
-    "card": "{name}   {value}   {count} processos"
+    "card": "{name}   {value}   {count} processos",
+    "filtered": "Sem correspondência"
   },
   "visibility": {
     "toggle": "Ocultar processos do sistema",

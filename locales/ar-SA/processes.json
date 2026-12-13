@@ -10,7 +10,8 @@
       "stacked": "مكدّس"
     },
     "other": "أخرى",
-    "card": "{name}   {value}   {count} عمليات"
+    "card": "{name}   {value}   {count} عمليات",
+    "filtered": "غير مطابق"
   },
   "visibility": {
     "toggle": "إخفاء عمليات النظام",

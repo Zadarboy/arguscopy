@@ -10,7 +10,8 @@
       "stacked": "Alt alta"
     },
     "other": "Diğer",
-    "card": "{name}   {value}   {count} süreç"
+    "card": "{name}   {value}   {count} süreç",
+    "filtered": "Eşleşmeyen"
   },
   "visibility": {
     "toggle": "Sistem işlemlerini gizle",

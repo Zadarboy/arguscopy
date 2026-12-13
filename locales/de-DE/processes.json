@@ -10,7 +10,8 @@
       "stacked": "Untereinander"
     },
     "other": "Sonstige",
-    "card": "{name}   {value}   {count} Prozesse"
+    "card": "{name}   {value}   {count} Prozesse",
+    "filtered": "Nicht passend"
   },
   "visibility": {
     "toggle": "Systemprozesse ausblenden",

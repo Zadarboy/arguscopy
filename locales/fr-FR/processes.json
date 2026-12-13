@@ -10,7 +10,8 @@
       "stacked": "Empilés"
     },
     "other": "Autres",
-    "card": "{name}   {value}   {count} processus"
+    "card": "{name}   {value}   {count} processus",
+    "filtered": "Non concordant"
   },
   "visibility": {
     "toggle": "Masquer les processus système",

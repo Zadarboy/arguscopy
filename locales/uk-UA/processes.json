@@ -10,7 +10,8 @@
       "stacked": "Стопкою"
     },
     "other": "Інше",
-    "card": "{name}   {value}   {count} процесів"
+    "card": "{name}   {value}   {count} процесів",
+    "filtered": "Не збігається"
   },
   "visibility": {
     "toggle": "Приховувати системні процеси",
