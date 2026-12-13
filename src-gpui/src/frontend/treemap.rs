@@ -379,7 +379,13 @@ impl Desktop {
         keep: &impl Fn(&argus_core::ProcessRow) -> bool,
     ) -> Vec<TileView> {
         let blocks = tiles::tiles_filtered(&snapshot.processes, metric, keep);
-        let attributed: f64 = blocks.iter().map(|block| block.value).sum();
+        // The machine's own totals ignore the search: what the filtered-out
+        // processes use is still in use, so it belongs to Idle / Unattributed
+        // rather than making them grow.
+        let attributed: f64 = tiles::tiles(&snapshot.processes, metric)
+            .iter()
+            .map(|block| block.value)
+            .sum();
 
         let mut views: Vec<TileView> = blocks
             .iter()
