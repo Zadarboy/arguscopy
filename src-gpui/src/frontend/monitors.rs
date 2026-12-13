@@ -237,12 +237,12 @@ pub(in crate::frontend) struct TaskbarRow {
 }
 
 impl TaskbarRow {
-    /// `gauge` as the taskbar shows it, its pair of rates the other way up
-    /// where `swapped` names it.
+    /// `gauge` as the taskbar shows it: a network's upload first, its pair
+    /// of rates the other way up where `swapped` names it.
     fn of(gauge: &Gauge, swapped: &BTreeSet<String>) -> Self {
         let key = gauge.reading.text();
         let mut parts = gauge.parts.iter().collect::<Vec<_>>();
-        if swapped.contains(&key) {
+        if (gauge.reading.metric == Metric::Network) != swapped.contains(&key) {
             parts.reverse();
         }
         // A pair's rates each after its mark ("↓ 1.2 MB/s  ↑ 349 KB/s").
@@ -886,7 +886,7 @@ impl Desktop {
         }
         let (metrics, curves, format, names, swapped) = (
             taskbar.metrics.clone(),
-            taskbar.style == TaskbarStyle::Curves,
+            matches!(taskbar.style, TaskbarStyle::Curves | TaskbarStyle::Graphs),
             taskbar.format,
             taskbar.names.clone(),
             taskbar.swapped.clone(),
@@ -898,7 +898,7 @@ impl Desktop {
             &mut self.monitors.recent,
             self.snapshot.as_ref().map(|snapshot| snapshot.seq),
         );
-        // Only curves need the readings' recent values.
+        // Only the styles that draw curves need the readings' recent values.
         let timeline = curves.then_some(&self.charts.timeline);
         let groups = with_swapped(
             with_names(taskbar_groups(&shown, timeline), &shown, &names),

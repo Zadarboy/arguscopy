@@ -270,8 +270,9 @@
     },
     "style": {
       "title": "Estilo",
-      "desc": "Las curvas, las cápsulas y las cifras grandes necesitan espacio para dos filas de texto; en una barra de tareas más baja se muestran como etiquetas.",
+      "desc": "Las curvas, las curvas en dos filas, las cápsulas y las cifras grandes necesitan espacio para dos filas de texto; en una barra de tareas más baja se muestran como etiquetas.",
       "labels": "Etiquetas",
+      "graphs": "Curvas en dos filas",
       "curves": "Curvas",
       "capsules": "Cápsulas",
       "figures": "Cifras grandes"
@@ -289,13 +290,13 @@
     },
     "color": {
       "title": "Color de los valores",
-      "desc": "En Etiquetas, los valores usan el color del texto de la barra de forma predeterminada o el color de cada dispositivo; los valores altos siguen en ámbar y los críticos, en rojo.",
+      "desc": "En Etiquetas y Curvas en dos filas, los valores usan el color del texto de la barra de forma predeterminada o el color de cada dispositivo; los valores altos siguen en ámbar y los críticos, en rojo.",
       "ink": "Un color",
       "tone": "Color"
     },
     "size": {
       "title": "Tamaño del texto",
-      "desc": "Tamaño del texto, las tarjetas de curva y las cápsulas en la barra de tareas, en los cuatro estilos.",
+      "desc": "Tamaño del texto, las tarjetas de curva y las cápsulas en la barra de tareas, en los cinco estilos.",
       "small": "Pequeño",
       "medium": "Mediano",
       "large": "Grande"
@@ -418,7 +419,7 @@
     },
     "font": {
       "title": "Fuente",
-      "desc": "Fuente del texto del monitor en la barra de tareas, independiente de la fuente de la interfaz, en los cuatro estilos. Los caracteres que faltan en la fuente se muestran con las fuentes del sistema.",
+      "desc": "Fuente del texto del monitor en la barra de tareas, independiente de la fuente de la interfaz, en los cinco estilos. Los caracteres que faltan en la fuente se muestran con las fuentes del sistema.",
       "unsuitable": "La fuente {name} no puede mostrar las lecturas. Se usa la fuente predeterminada."
     },
     "offset": {

@@ -45,8 +45,8 @@ const descriptions: Record<string, string> = {
   分组: "列表与曲线样式中区分各设备读数的方式。",
   鼠标穿透: "单击和拖动作用于下方的窗口。开启后仅可在此页关闭。",
   行数: "水平任务栏上标签样式排成两行或一行；任务栏较矮时固定为一行。",
-  数值颜色: "标签样式的数值默认与任务栏文字同色，也可按设备着色；数值偏高时仍变为琥珀色。",
-  字号: "任务栏上文字、卡片与胶囊的大小，作用于全部四种样式。",
+  数值颜色: "标签与双排曲线样式的数值默认与任务栏文字同色，也可按设备着色；数值偏高时仍变为琥珀色。",
+  字号: "任务栏上文字、卡片与胶囊的大小，作用于全部五种样式。",
   位置: "“任务栏左侧”仅适用于按钮居中的 Windows 11 任务栏，其他情况显示在托盘旁。",
   显示器: "所选显示器未连接或未显示任务栏时，显示在主显示器上。",
   后台常驻时的刷新间隔:
@@ -196,7 +196,7 @@ export default function Components() {
                   </Row>
                 )}
                 {(kind === "taskbar" || w.desktop.layout === "面板") && (
-                  <Row title="样式" wide icon={kind === "desktop" ? "theme" : "pulse"} desc={kind === "taskbar" ? "曲线、胶囊与大数字需要两行文字的高度，任务栏较矮时显示为标签。" : undefined}>
+                  <Row title="样式" wide icon={kind === "desktop" ? "theme" : "pulse"} desc={kind === "taskbar" ? "曲线、双排曲线、胶囊与大数字需要两行文字的高度，任务栏较矮时显示为标签。" : undefined}>
                     <Styles kind={kind} />
                   </Row>
                 )}
@@ -241,24 +241,24 @@ export default function Components() {
                 ) : (
                   <>
                     {w.taskbar.style === "标签" && (
-                      <>
-                        <Row title="行数">
-                          <Segments
-                            label="行数"
-                            value={w.taskbar.rows}
-                            onChange={(rows) => setMonitor("taskbar", { rows })}
-                            items={opts(["两行", "一行"])}
-                          />
-                        </Row>
-                        <Row title="数值颜色">
-                          <Segments
-                            label="数值颜色"
-                            value={w.taskbar.color}
-                            onChange={(color) => setMonitor("taskbar", { color })}
-                            items={opts(["单色", "彩色"])}
-                          />
-                        </Row>
-                      </>
+                      <Row title="行数">
+                        <Segments
+                          label="行数"
+                          value={w.taskbar.rows}
+                          onChange={(rows) => setMonitor("taskbar", { rows })}
+                          items={opts(["两行", "一行"])}
+                        />
+                      </Row>
+                    )}
+                    {(w.taskbar.style === "标签" || w.taskbar.style === "双排曲线") && (
+                      <Row title="数值颜色">
+                        <Segments
+                          label="数值颜色"
+                          value={w.taskbar.color}
+                          onChange={(color) => setMonitor("taskbar", { color })}
+                          items={opts(["单色", "彩色"])}
+                        />
+                      </Row>
                     )}
                     <Row title="字号" i18n="taskbar">
                       <Segments

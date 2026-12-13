@@ -270,8 +270,9 @@
     },
     "style": {
       "title": "Stil",
-      "desc": "Eğriler, kapsüller ve büyük rakamlar iki satır metin için yer ister; daha alçak bir görev çubuğunda etiket olarak gösterilirler.",
+      "desc": "Eğriler, iki satır eğri, kapsüller ve büyük rakamlar iki satır metin için yer ister; daha alçak bir görev çubuğunda etiket olarak gösterilirler.",
       "labels": "Etiketler",
+      "graphs": "İki satır eğri",
       "curves": "Eğriler",
       "capsules": "Kapsüller",
       "figures": "Büyük rakamlar"
@@ -289,13 +290,13 @@
     },
     "color": {
       "title": "Değer rengi",
-      "desc": "Etiketler'deki değerler varsayılan olarak görev çubuğu metniyle aynı renktedir ya da her cihazın rengini kullanır; yüksek değerler yine kehribar, kritik olanlar kırmızı olur.",
+      "desc": "Etiketler ve İki satır eğri stillerindeki değerler varsayılan olarak görev çubuğu metniyle aynı renktedir ya da her cihazın rengini kullanır; yüksek değerler yine kehribar, kritik olanlar kırmızı olur.",
       "ink": "Düz",
       "tone": "Renkli"
     },
     "size": {
       "title": "Metin boyutu",
-      "desc": "Dört stilin tümünde görev çubuğundaki metnin, eğri kutucuklarının ve kapsüllerin boyutu.",
+      "desc": "Beş stilin tümünde görev çubuğundaki metnin, eğri kutucuklarının ve kapsüllerin boyutu.",
       "small": "Küçük",
       "medium": "Orta",
       "large": "Büyük"
@@ -415,7 +416,7 @@
     },
     "font": {
       "title": "Yazı tipi",
-      "desc": "Dört stilin tümünde, arayüz yazı tipinden ayrı olarak görev çubuğu izleyicisi metninin yazı tipi. Yazı tipinde bulunmayan karakterler için sistem yazı tipleri kullanılır.",
+      "desc": "Beş stilin tümünde, arayüz yazı tipinden ayrı olarak görev çubuğu izleyicisi metninin yazı tipi. Yazı tipinde bulunmayan karakterler için sistem yazı tipleri kullanılır.",
       "unsuitable": "{name} yazı tipi değerleri gösteremiyor. Varsayılan yazı tipi kullanılıyor."
     },
     "offset": {

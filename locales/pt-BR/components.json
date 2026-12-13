@@ -270,8 +270,9 @@
     },
     "style": {
       "title": "Estilo",
-      "desc": "Curvas, cápsulas e números grandes exigem altura para duas linhas de texto; em barras de tarefas mais baixas, são exibidos como rótulos.",
+      "desc": "Curvas, curvas em duas linhas, cápsulas e números grandes exigem altura para duas linhas de texto; em barras de tarefas mais baixas, são exibidos como rótulos.",
       "labels": "Rótulos",
+      "graphs": "Curvas em duas linhas",
       "curves": "Curvas",
       "capsules": "Cápsulas",
       "figures": "Números grandes"
@@ -289,13 +290,13 @@
     },
     "color": {
       "title": "Cor dos valores",
-      "desc": "No estilo Rótulos, os valores seguem a cor do texto da barra de tarefas por padrão ou usam a cor de cada dispositivo; valores altos continuam âmbar e críticos, vermelhos.",
+      "desc": "Nos estilos Rótulos e Curvas em duas linhas, os valores seguem a cor do texto da barra de tarefas por padrão ou usam a cor de cada dispositivo; valores altos continuam âmbar e críticos, vermelhos.",
       "ink": "Monocromática",
       "tone": "Colorida"
     },
     "size": {
       "title": "Tamanho do texto",
-      "desc": "Tamanho do texto, dos blocos de curva e das cápsulas na barra de tarefas, nos quatro estilos.",
+      "desc": "Tamanho do texto, dos blocos de curva e das cápsulas na barra de tarefas, nos cinco estilos.",
       "small": "Pequeno",
       "medium": "Médio",
       "large": "Grande"
@@ -418,7 +419,7 @@
     },
     "font": {
       "title": "Fonte",
-      "desc": "Fonte do texto do monitor da barra de tarefas, definida separadamente da fonte da interface, nos quatro estilos. Caracteres ausentes na fonte usam as fontes do sistema.",
+      "desc": "Fonte do texto do monitor da barra de tarefas, definida separadamente da fonte da interface, nos cinco estilos. Caracteres ausentes na fonte usam as fontes do sistema.",
       "unsuitable": "A fonte {name} não consegue exibir as leituras. A fonte padrão está em uso."
     },
     "offset": {

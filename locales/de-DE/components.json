@@ -270,8 +270,9 @@
     },
     "style": {
       "title": "Stil",
-      "desc": "Kurven, Kapseln und große Zahlen brauchen Platz für zwei Textzeilen; auf einer niedrigeren Taskleiste erscheinen sie als Beschriftungen.",
+      "desc": "Kurven, zweizeilige Kurven, Kapseln und große Zahlen brauchen Platz für zwei Textzeilen; auf einer niedrigeren Taskleiste erscheinen sie als Beschriftungen.",
       "labels": "Beschriftungen",
+      "graphs": "Zweizeilige Kurven",
       "curves": "Kurven",
       "capsules": "Kapseln",
       "figures": "Große Zahlen"
@@ -289,13 +290,13 @@
     },
     "color": {
       "title": "Wertefarbe",
-      "desc": "Werte bei Beschriftungen nutzen standardmäßig die Textfarbe der Taskleiste oder die Gerätefarbe; hohe Werte bleiben bernsteinfarben, kritische rot.",
+      "desc": "Werte bei Beschriftungen und zweizeiligen Kurven nutzen standardmäßig die Textfarbe der Taskleiste oder die Gerätefarbe; hohe Werte bleiben bernsteinfarben, kritische rot.",
       "ink": "Einfarbig",
       "tone": "Farbig"
     },
     "size": {
       "title": "Textgröße",
-      "desc": "Größe von Text, Kurvenkacheln und Kapseln auf der Taskleiste für alle vier Stile.",
+      "desc": "Größe von Text, Kurvenkacheln und Kapseln auf der Taskleiste für alle fünf Stile.",
       "small": "Klein",
       "medium": "Mittel",
       "large": "Groß"
@@ -415,7 +416,7 @@
     },
     "font": {
       "title": "Schriftart",
-      "desc": "Schriftart der Taskleistenanzeige, unabhängig von der Schriftart der Oberfläche, für alle vier Stile. Fehlende Zeichen werden in den Systemschriftarten angezeigt.",
+      "desc": "Schriftart der Taskleistenanzeige, unabhängig von der Schriftart der Oberfläche, für alle fünf Stile. Fehlende Zeichen werden in den Systemschriftarten angezeigt.",
       "unsuitable": "Die Schriftart {name} kann die Werte nicht darstellen. Die Standardschriftart wird verwendet."
     },
     "offset": {
